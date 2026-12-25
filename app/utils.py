@@ -2,6 +2,11 @@ def read_big_endian(database_file, size: int):
     return int.from_bytes(database_file.read(size), byteorder="big")
 
 def get_varint(database_file, req_consumed=False):
+    """
+    takes database file path
+    returns in a VARINT type and optionally number of bytes consumes
+    *must seek the file from outside before*
+    """
     varint_res = 0
     bytes_used = 0
     while True:
