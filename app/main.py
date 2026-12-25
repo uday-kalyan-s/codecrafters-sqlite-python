@@ -66,47 +66,6 @@ def get_pg_size():
         return read_big_endian(database_file, 2)
 
 db_page_size = get_pg_size()
-# print(db_page_size)
-
-# def search(query_table_name: str, query_col_names: str):
-#     right_rec = None # gets the table info
-#     for table in tables:
-#         # print(table, query_table_name)
-#         if table.columns[Sqlite_Schema.TABLE_NAME].value == query_table_name:
-#             right_rec = table
-#             break
-#     def get_cols(sql_str: str): # parses the sql string in table info to get list of columns
-#         parts = sql_str.split(',')
-#         parts[0] = parts[0].split('(')[1]
-#         parts[-1] = parts[-1].split(')')[0]
-#         col_names = []
-#         for part in parts:
-#             part = part.strip()
-#             words = part.split(' ')
-#             col_names.append(words[0])
-#         return col_names
-#     col_names = get_cols(right_rec.columns[Sqlite_Schema.SQL].value) # variable storing it
-#     # col_index = col_names.index(query_col_name)
-#     col_indexes = [col_names.index(qcn) for qcn in query_col_names] # gets a query-wise list of indexes for it
-#     response = []
-#     with open(database_file_path, "rb") as database_file:
-#         page_offset = db_page_size*(right_rec.columns[Sqlite_Schema.ROOTPG].value-1) # go to page
-#         database_file.seek(page_offset)
-#         # page_type = read_big_endian(database_file, 1) # to distinguish bw leaf and root
-#         # print(page_type)
-#         # start offloading reading page type from here
-#         # shift to right offset
-#         database_file.seek(2, os.SEEK_CUR)
-#         num_rows = read_big_endian(database_file, 2)
-#         database_file.seek(page_offset+8)
-#         cell_start_pos = []
-#         for i in range(num_rows):
-#             cell_start_pos.append(read_big_endian(database_file, 2))
-#         for start_pos in cell_start_pos:
-#             record = read_record(database_file, start_pos+page_offset)
-#             # print(record.columns[col_index].col_value)
-#             response.append([record.columns[col_index].value for col_index in col_indexes])
-#     return response
 
 def search(query_table_name: str, query_col_names: str):
     right_rec = None # gets the table info
